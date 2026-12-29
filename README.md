@@ -29,6 +29,7 @@ If the browser refuses to keep an `.exe` file, take [the same installer in a ZIP
 - **Warning lights.** The panel tells you when the processor, the graphics card or a drive runs hot, and when memory or a drive is almost full.
 - **Made yours.** The large number, the accent colour, your logo, the size, the monitor and room for icons on the left.
 - **Weather.** The city is found by itself, or you set your own.
+- **Open source.** The code is published under the MIT License.
 
 ## What goes online
 
@@ -134,3 +135,7 @@ The page is drawn by Microsoft Edge WebView2. When it does not respond, the prog
 ### Third-party parts
 
 Their licences are gathered in [`licenses.txt`](licenses.txt): Microsoft WebView2, the fonts Exo 2 and Rubik, Phosphor icons, Svelte. The file is made by `tools/licenses.py`.
+
+### Licence
+
+The code of COCKPIT is under the [MIT License](LICENSE): you may use it, change it and pass it on, as long as that text stays with it. Third-party parts keep their own licences, listed above.
