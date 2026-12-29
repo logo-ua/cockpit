@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COCKPIT</title>
+<script>document.write(`<link rel="stylesheet" href="panel.css${location.search}">`)</script>
+</head>
+<body class="cold no-link slim">
+<canvas id="base"></canvas>
+
+<main id="stage">
+  <canvas id="haloL"></canvas><canvas id="haloR"></canvas>
+  <canvas id="road" class="wake"></canvas>
+  <canvas id="dialL"></canvas><canvas id="dialR"></canvas>
+
+  <!-- центр -->
+  <div id="mid" class="tier">
+    <header id="clock" class="wake"><time data-v="time">--:--</time><p data-v="date"></p></header>
+    <img id="logo" class="wake" alt="" hidden>
+    <section id="hero" class="wake">
+      <strong data-v="hero">–</strong>
+      <p class="unit" data-v="heroUnit"></p>
+      <p class="cap" data-v="heroCap"></p>
+    </section>
+    <ul id="lamps" class="wake"></ul>
+    <div id="note" class="wake"><p id="msg" data-v="msg"></p></div>
+  </div>
+
+  <!-- процесор -->
+  <div id="sideL" class="tier">
+    <div class="nums"></div>
+    <section class="core l wake">
+      <h2>CPU</h2>
+      <p class="model" data-v="cpuName"></p>
+      <p class="load"><b data-v="cpuLoad">–</b><i>%</i></p>
+      <p class="temp"><b data-v="cpuTemp"></b><i data-v="cpuUnit"></i></p>
+      <p class="peak" data-v="cpuPeak"></p>
+    </section>
+    <dl class="stats l wake" id="cpuStats"></dl>
+  </div>
+
+  <!-- відеокарта -->
+  <div id="sideR" class="tier">
+    <div class="nums"></div>
+    <section class="core r wake">
+      <h2>GPU</h2>
+      <p class="model" data-v="gpuName"></p>
+      <p class="load"><b data-v="gpuLoad">–</b><i>%</i></p>
+      <p class="temp"><b data-v="gpuTemp"></b><i data-v="gpuUnit"></i></p>
+      <p class="peak" data-v="gpuPeak"></p>
+    </section>
+    <dl class="stats r wake" id="gpuStats"></dl>
+  </div>
+
+  <!-- вузька смуга під обрієм: типовий вигляд -->
+  <div id="strip">
+    <section id="sWx" class="wake wait"><div id="sIcon"></div><b data-v="sTemp"></b><p><span data-v="sDesc"></span><i data-v="sPlace"></i></p></section>
+    <section id="sMeters" class="ms wake"></section>
+    <section id="sNet" class="wake">
+      <div><b data-v="sDown">–</b><i data-v="sDownU"></i><p data-t="download"></p></div>
+      <div><b data-v="sUp">–</b><i data-v="sUpU"></i><p data-t="upload"></p></div>
+    </section>
+  </div>
+
+  <!-- докладний нижній ярус: вмикається в налаштуваннях -->
+  <div id="low" class="tier">
+    <p class="roadcap l wake" data-t="cores"></p>
+    <p class="roadcap c wake" data-t="last_minute"></p>
+    <p class="roadcap r wake" data-t="engines"></p>
+
+    <section id="wx" class="deck wake wait">
+      <h3><span data-v="wxPlace"></span><em data-v="wxSun"></em></h3>
+      <div class="now">
+        <div id="wxIcon"></div>
+        <b data-v="wxTemp"></b>
+        <div class="lines">
+          <p data-v="wxDesc"></p><p data-v="wxFeels"></p><p data-v="wxWind"></p><p data-v="wxAir"></p>
+        </div>
+      </div>
+      <div id="wxHours"></div>
+      <div id="wxDays"></div>
+    </section>
+
+    <section id="store" class="deck wake">
+      <h3><span data-t="memory_disks"></span></h3>
+      <div id="meters" class="ms"></div>
+      <div id="net">
+        <div class="dir"><b data-v="netDown">–</b><i data-v="netDownU"></i><p data-t="download"></p></div>
+        <svg id="netPlot" viewBox="0 0 460 96" preserveAspectRatio="none"></svg>
+        <div class="dir r"><b data-v="netUp">–</b><i data-v="netUpU"></i><p data-t="upload"></p></div>
+      </div>
+    </section>
+
+    <section id="all" class="deck wake">
+      <h3><span data-v="allTitle"></span><em data-v="allPage"></em></h3>
+      <div id="rows"></div>
+    </section>
+  </div>
+</main>
+
+<script>document.write(`<script src="words.js${location.search}"><\/script><script src="panel.js${location.search}"><\/script>`)</script>
+</body>
+</html>

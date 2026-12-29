@@ -1,0 +1,7 @@
+# what building leaves behind
+/out/
+/build.log
+node_modules/
+/ui/dist*/
+/COCKPIT-Setup.*
+__pycache__/

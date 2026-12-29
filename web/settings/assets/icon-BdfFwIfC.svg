@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3080"/><stop offset=".55" stop-color="#0c1849"/><stop offset="1" stop-color="#050b20"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset=".42" stop-color="#3b7dff"/><stop offset="1" stop-color="#1c4eff"/></linearGradient>
+<linearGradient id="hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe0ff"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cb4ff"/><stop offset="1" stop-color="#3b7dff"/></linearGradient>
+<linearGradient id="low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7dff"/><stop offset="1" stop-color="#1c4eff"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c4eff"/><stop offset="1" stop-color="#5cb4ff"/></linearGradient>
+<linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="210" x2="0" y2="814"><stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#bfe0ff"/><stop offset=".72" stop-color="#5cb4ff"/><stop offset="1" stop-color="#3b7dff"/></linearGradient>
+<linearGradient id="dial" gradientUnits="userSpaceOnUse" x1="780" y1="790" x2="380" y2="240"><stop offset="0" stop-color="#1c4eff"/><stop offset=".5" stop-color="#5cb4ff"/><stop offset=".86" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="354" y1="0" x2="772" y2="0"><stop offset="0" stop-color="#1c4eff" stop-opacity=".72"/><stop offset="1" stop-color="#1c4eff" stop-opacity=".08"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1c4eff" stop-opacity=".62"/><stop offset="1" stop-color="#1c4eff" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M260 52L972 52L972 764L764 972L52 972L52 260Z" fill="url(#ground)"/><path d="M260 52L972 52L660 420Z" fill="#122468" fill-opacity="0.75"/><path d="M972 52L972 764L660 420Z" fill="#0f1d58" fill-opacity="0.5"/><path d="M972 764L764 972L660 420Z" fill="#0a1338" fill-opacity="0.8"/><path d="M764 972L52 972L660 420Z" fill="#0c1849" fill-opacity="0.8"/><path d="M52 972L52 260L660 420Z" fill="#122468" fill-opacity="0.5"/><path d="M52 260L260 52L660 420Z" fill="#1b3080" fill-opacity="0.8"/><circle cx="512" cy="512" r="430" fill="url(#glow)" clip-path="none"/><path d="M265 61L963 61L963 759L759 963L61 963L61 265Z" fill="none" stroke="url(#edge)" stroke-width="16"/>
+<path d="M772 662L440 662L354 576L354 448L440 362L772 362Z" fill="url(#glass)"/><path d="M772 754L402 754L262 614L262 410L402 270L772 270" fill="none" stroke="#33509f" stroke-width="96" stroke-miterlimit="8"/><path d="M772 754L402 754L262 614L262 410L402 270L772 270" fill="none" stroke="url(#dial)" stroke-width="96" stroke-miterlimit="8" stroke-dasharray="911 2680"/>
+</svg>
