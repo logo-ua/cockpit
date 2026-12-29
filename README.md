@@ -1,66 +1,104 @@
-# COCKPIT 2.1: вихідний код
+<p><img src="docs/icon.png" width="96" height="96" alt=""></p>
 
-Панель приладів для робочого стола Windows 10 і 11 (64-розрядних): датчики комп’ютера, годинник і погода. У версії 2.0 програма називалася METRIQ, а до неї – «Панель приладів».
+# COCKPIT
 
-## Як зібрати
+**English** | [Українська](README.uk.md)
 
-Розпакуйте архів і двічі клацніть `build.cmd`. Він бере компілятор C#, який уже є у Windows, і складає програму в теку `out`: звідти її можна одразу запустити (`out\PanelPK.exe`).
+An instrument panel for your Windows desktop. Processor, graphics card, memory, drives, network, clock and weather, right on the desktop, under your icons.
 
-Компілятор обов’язково має бачити бібліотеки самого .NET Framework 4.7.2: `build.cmd` бере їх із Windows. Хто збирає на іншій системі, хай скористається `tools/build.sh <тека з цими бібліотеками>` (потрібен `dotnet-sdk-8.0`, а самі бібліотеки є в архіві `DASH-source.zip`, папка `dash/net472`): наприкінці `tools/check_api.py` перевірить, що програма не кличе нічого, чого немає у справжній Windows. У версії 2.0 саме через це мовчали датчики процесора, відеокарти й дисків.
+### [Download COCKPIT-Setup.exe](https://logo-ua.github.io/cockpit/download/COCKPIT-Setup.exe)
 
-Щоб отримати ще й `COCKPIT-Setup.exe`, поставте безкоштовний [NSIS](https://nsis.sourceforge.io) і запустіть `build.cmd` знову: він сам його знайде. На Linux інсталятор пакує `setup/pack.sh`.
+Version 2.1.1, 2.4 MB. Windows 10 and 11, 64-bit.<br>
+Website with a live demo: **[logo-ua.github.io/cockpit](https://logo-ua.github.io/cockpit/)**
 
-## Що де лежить
+[![COCKPIT: an instrument panel for the Windows desktop](docs/shots/slim-en.webp)](https://logo-ua.github.io/cockpit/)
 
-| Файл | Що в ньому |
+## Installing
+
+1. **Open COCKPIT-Setup.exe.** Windows may say that it does not know the publisher, because the installer has no paid signature. Press “More info”, then “Run anyway”.
+2. **Press Install.** Choose a language and press the one big button. Administrator rights are not needed.
+3. **Look at the desktop.** The panel is already there. Its settings are in the menu of the icon next to the clock.
+
+If the browser refuses to keep an `.exe` file, take [the same installer in a ZIP archive](https://logo-ua.github.io/cockpit/download/COCKPIT-Setup.zip).
+
+## What it can do
+
+- **Under the icons.** The panel takes the place of the wallpaper. Icons and windows stay on top of it.
+- **Not in the way of games.** When a game fills the screen or the screen is locked, the panel stops.
+- **No drivers of its own.** The readings come from Windows and the driver of the graphics card, without administrator rights. What a computer does not report is not shown: not every one gives the temperature of the processor, for example.
+- **Warning lights.** The panel tells you when the processor, the graphics card or a drive runs hot, and when memory or a drive is almost full.
+- **Made yours.** The large number, the accent colour, your logo, the size, the monitor and room for icons on the left.
+- **Weather.** The city is found by itself, or you set your own.
+
+## What goes online
+
+The panel asks Open-Meteo for the weather. If no city is set, ipapi.co or geojs.io finds it by your IP address. Nothing else goes online.
+
+Made by [Gamer Centre](https://logo.ua). News: [t.me/Gamer_Centre](https://t.me/Gamer_Centre).
+
+## Source code
+
+In version 2.0 the program was called METRIQ, and before that “Панель приладів” (Instrument panel).
+
+### Building
+
+Download the code and double-click `build.cmd`. It takes the C# compiler that Windows already has and puts the program into the `out` folder, from where it can be started at once (`out\PanelPK.exe`).
+
+The compiler has to see the libraries of .NET Framework 4.7.2 itself: `build.cmd` takes them from Windows. To build on another system, use `tools/build.sh <folder with these libraries>` (it needs `dotnet-sdk-8.0`; the libraries themselves are in the archive `DASH-source.zip`, folder `dash/net472`, which is not part of this repository). At the end `tools/check_api.py` checks that the program does not call anything that a real Windows lacks. In version 2.0 this was exactly why the sensors of the processor, the graphics card and the drives were silent.
+
+To get `COCKPIT-Setup.exe` as well, install the free [NSIS](https://nsis.sourceforge.io) and run `build.cmd` again: it will find it. On Linux the installer is packed by `setup/pack.sh`.
+
+### What is where
+
+| File | What is in it |
 |---|---|
-| `web/index.html`, `web/panel.css` | розмітка й стилі панелі |
-| `web/panel.js` | малювання приладів, рух цифр, погода |
-| `web/words.js` | слова панелі п’ятьма мовами |
-| `web/settings` | вікно налаштувань і «Про програму», уже зібране з `ui` |
-| `ui` | вихідний код цього вікна (Svelte); `ui/src/dash` – спільний вигляд усіх програм Gamer Centre |
-| `src/host.cs` | датчики, місце під значками робочого стола, налаштування, запуск |
-| `src/window.cs` | вікно налаштувань: рамка, переміщення, розмова зі сторінкою |
-| `src/speech.cs`, `src/words.cs` | мова програми та її слова |
-| `src/fon.cs` | звичайний фон Windows: поставити свій, повернути попередній |
-| `src/setup.cs` | що програма робить на прохання інсталятора |
-| `src/cockpit.rc`, `src/cockpit.res` | іконка, версія, маніфест; `.res` зроблено з `.rc` |
-| `setup` | інсталятор, спільний для всіх програм Gamer Centre: сценарій `setup.nsi` і вікно `gc.dll` (код у `gc.cpp`) |
-| `native` | художник вікна інсталятора: кольори, форми, шрифт |
-| `lib` | Microsoft WebView2, яка показує сторінки у вікнах програми |
-| `build.rsp` | параметри компілятора й список файлів |
-| `tools` | збирання поза Windows, перевірка викликів, список ліцензій |
+| `web/index.html`, `web/panel.css` | markup and styles of the panel |
+| `web/panel.js` | drawing of the instruments, movement of the digits, weather |
+| `web/words.js` | the words of the panel in five languages |
+| `web/settings` | the settings and “About” window, already built from `ui` |
+| `ui` | the source code of that window (Svelte); `ui/src/dash` is the look shared by all Gamer Centre programs |
+| `src/host.cs` | sensors, the place under the desktop icons, settings, start |
+| `src/window.cs` | the settings window: frame, moving, talking to the page |
+| `src/speech.cs`, `src/words.cs` | the language of the program and its words |
+| `src/fon.cs` | the ordinary Windows wallpaper: set our own, bring back the previous one |
+| `src/setup.cs` | what the program does when the installer asks |
+| `src/cockpit.rc`, `src/cockpit.res` | icon, version, manifest; `.res` is made from `.rc` |
+| `setup` | the installer shared by all Gamer Centre programs: the script `setup.nsi` and the window `gc.dll` (code in `gc.cpp`) |
+| `native` | what draws the window of the installer: colours, shapes, font |
+| `lib` | Microsoft WebView2, which shows pages in the windows of the program |
+| `build.rsp` | compiler options and the list of files |
+| `tools` | building outside Windows, the check of calls, the list of licences |
 
-## Як змінювати
+### Changing things
 
-- Вигляд панелі весь у теці `web`. Файл `web/index.html` відкривається і просто в браузері: там видно прилади й годинник, але без датчиків.
-- Вікно налаштувань збирається з теки `ui`; для цього потрібен [Node.js](https://nodejs.org): `npm ci`, далі `npm run build`. Команда `npm run dev` показує його в браузері.
-- Новий файл із теки `web` допишіть у `setup/files.nsh`, інакше він не потрапить в інсталятор.
-- Вікна й WebView2 слухаються лише того потоку, в якому їх створено. Цей потік налаштовує `Ui.Begin()` на самому початку, до першого вікна. Усе, що закінчилося в іншому потоці, повертайте через `Ui.Post`, інакше рушій відповість «CoreWebView2 can only be accessed from the UI thread» і програма закриється.
-- Компілятор із Windows знає лише C# 5, без `$"…"`, `?.` і `nameof`.
-- Номер версії записано у `src/setup.cs` (`Setup.Version`), на початку `src/host.cs` (`AssemblyVersion`, `AssemblyFileVersion`), у `src/cockpit.rc` та `build.cmd`.
+- The look of the panel is entirely in the `web` folder. `web/index.html` also opens in an ordinary browser: the instruments and the clock are there, only without sensors.
+- The settings window is built from the `ui` folder with [Node.js](https://nodejs.org): `npm ci`, then `npm run build`. `npm run dev` shows it in a browser.
+- A new file in the `web` folder has to be added to `setup/files.nsh`, otherwise it will not get into the installer.
+- Windows and WebView2 obey only the thread in which they were created. `Ui.Begin()` sets this thread up at the very beginning, before the first window. Return everything that has finished in another thread through `Ui.Post`, otherwise the engine answers “CoreWebView2 can only be accessed from the UI thread” and the program closes.
+- The compiler in Windows only knows C# 5, without `$"…"`, `?.` and `nameof`.
+- The version number is in `src/setup.cs` (`Setup.Version`), at the beginning of `src/host.cs` (`AssemblyVersion`, `AssemblyFileVersion`), in `src/cockpit.rc` and in `build.cmd`.
 
-## Мови
+### Languages
 
-Англійська, українська, російська, румунська, іврит. Вибір зберігається в `HKCU\Software\Gamer Centre\COCKPIT`, значення `Language` (`en`, `uk`, `ru`, `ro`, `he`); без нього програма говорить англійською. У вікні налаштувань мовою івриту все стоїть справа наліво, прилади на панелі лишаються як є.
+English, Ukrainian, Russian, Romanian, Hebrew. The choice is kept in `HKCU\Software\Gamer Centre\COCKPIT`, value `Language` (`en`, `uk`, `ru`, `ro`, `he`); without it the program speaks English. In Hebrew the settings window goes from right to left, while the instruments on the panel stay as they are.
 
-## Як програма говорить зі сторінками
+### How the program talks to its pages
 
-Панелі програма надсилає JSON. Поле `t` каже, що це:
+The program sends JSON to the panel. The field `t` says what it is:
 
-| `t` | Коли | Що всередині |
+| `t` | When | What is inside |
 |---|---|---|
-| `cfg` | сторінка завантажилася або змінилися налаштування | усі налаштування й мова |
-| `show` | панель стала на місце | нічого, сторінка починає запуск |
-| `data` | щосекунди | покази датчиків |
-| `pause` | гра на весь екран або заблокований екран | `v`: `true` або `false` |
-| `fon` | потрібна картинка для фону | нічого, сторінка віддає PNG |
+| `cfg` | the page has loaded or the settings have changed | all the settings and the language |
+| `show` | the panel has taken its place | nothing, the page begins to start up |
+| `data` | every second | readings of the sensors |
+| `pause` | a full-screen game or a locked screen | `v`: `true` or `false` |
+| `fon` | a picture for the wallpaper is needed | nothing, the page gives a PNG |
 
-Панель відповідає рядком: `ready` (завантажилася), `drawn` (намалювала порожні прилади) або `fon <номер> <усього> <base64>` (частина картинки).
+The panel answers with a string: `ready` (it has loaded), `drawn` (it has drawn empty instruments) or `fon <number> <of how many> <base64>` (a part of the picture).
 
-Вікно налаштувань отримує `state` (усі налаштування, мова, версія, монітори), `about` (відкрити «Про програму»), `focus`, `error`, а просить об’єктом із полем `do`: `set`, `autostart`, `language`, `pick`, `drop`, `visit`, `licenses`, `minimize`, `close`, `quit`. Повний список – на початку `ui/src/bridge.svelte.ts`.
+The settings window receives `state` (all the settings, language, version, monitors), `about` (open “About”), `focus`, `error`, and asks with an object that has the field `do`: `set`, `autostart`, `language`, `pick`, `drop`, `visit`, `licenses`, `minimize`, `close`, `quit`. The full list is at the beginning of `ui/src/bridge.svelte.ts`.
 
-Приклад `data`, скорочено. Якщо датчика немає, там `null`:
+An example of `data`, shortened. Where there is no sensor, there is `null`:
 
 ```json
 {
@@ -70,29 +108,29 @@
   "ram": { "used": 19541958656, "total": 34137042944, "load": 57.24 },
   "disks": [{ "name": "C: …", "used": 61.3, "temp": 44, "act": 3.1 }],
   "net": { "d": 1250000, "u": 84000 },
-  "all": [{ "name": "Процесор", "s": [["id", "назва", 34.2, "%", 2.1, 97.8]] }]
+  "all": [{ "name": "Processor", "s": [["id", "name", 34.2, "%", 2.1, 97.8]] }]
 }
 ```
 
-Одиниці: відсотки, мегагерци, вати, градуси Цельсія, байти, байти за секунду. У списку `all` останні два числа рядка це найменше й найбільше значення від запуску.
+Units: per cent, megahertz, watts, degrees Celsius, bytes, bytes per second. In the `all` list the last two numbers of a row are the lowest and the highest value since the start.
 
-## Запуск із параметрами
+### Command line
 
-- `COCKPIT-Setup.exe /S` встановлює без вікна, `/LANG=uk` обирає мову
-- `uninstall.exe /S` видаляє без вікна й лишає налаштування, з `/FORGET` прибирає і їх
-- `PanelPK.exe --quit`, `--settle [update]`, `--leave [forget]` потрібні інсталятору: закрити панель; увімкнути фон і автозапуск; повернути все, як було
+- `COCKPIT-Setup.exe /S` installs without a window, `/LANG=uk` chooses the language
+- `uninstall.exe /S` removes the program without a window and leaves the settings, `/FORGET` removes them too
+- `PanelPK.exe --quit`, `--settle [update]`, `--leave [forget]` are for the installer: close the panel; turn on the wallpaper and start with Windows; bring everything back as it was
 
-## Де панель лежить на комп’ютері
+### Where it lives on a computer
 
-Всередині програма зветься так само, як із самого початку, тому оновлення нічого не губить:
+Inside, the program still has its very first name, so an update loses nothing:
 
-- Програма: `%LOCALAPPDATA%\Programs\PanelPK`
-- Налаштування, логотип і журнал `panel.log`: `%LOCALAPPDATA%\PanelPK`
+- Program: `%LOCALAPPDATA%\Programs\PanelPK`
+- Settings, logo and the log `panel.log`: `%LOCALAPPDATA%\PanelPK`
 
-## Якщо панель не запускається
+### If the panel does not start
 
-Сторінку малює Microsoft Edge WebView2. Коли він не відповідає, програма сама починає спочатку, щоразу з чистою текою (`engine`, `engine-2`…), а після чотирьох невдач каже, у чому річ, і пробує далі раз на хвилину. Поки чекає інсталятор, причину покаже він: програма залишає її у файлі `trouble.txt` поруч із `panel.log`. Коли панель стала на місце, вона подає інсталятору знак подією `PanelPK-shown`.
+The page is drawn by Microsoft Edge WebView2. When it does not respond, the program starts over by itself, each time with a clean folder (`engine`, `engine-2`…), and after four failures it says what is wrong and tries again once a minute. While the installer is waiting, the installer shows the reason: the program leaves it in the file `trouble.txt` next to `panel.log`. When the panel has taken its place, it gives the installer a sign with the event `PanelPK-shown`.
 
-## Ліцензії чужих частин
+### Third-party parts
 
-Усі зібрано в `licenses.txt`: Microsoft WebView2, шрифти Exo 2 і Rubik, значки Phosphor, Svelte. Файл робить `tools/licenses.py`.
+Their licences are gathered in [`licenses.txt`](licenses.txt): Microsoft WebView2, the fonts Exo 2 and Rubik, Phosphor icons, Svelte. The file is made by `tools/licenses.py`.
